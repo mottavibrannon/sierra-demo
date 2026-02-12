@@ -1,0 +1,54 @@
+---
+description: 
+alwaysApply: true
+---
+
+Project Rules (Interview Exercise)
+
+Tech Stack
+- Framework: Next.js (App Router) + TypeScript
+- Styling: Tailwind CSS + shadcn/ui
+- API routes under src/app/api/*
+- Simple state via in-memory store or SQLite
+- LLM wrapper lives in src/lib/llm.ts
+- Shared types and Zod schemas in src/lib/types.ts
+- UI components in src/components/ (shadcn primitives in src/components/ui/)
+
+Product Framing
+- Every feature must support a specific User → Moment → Risk → Decision.
+- Each build should clearly answer one core question for the user.
+- Do not add features that do not materially change the user’s decision.
+
+Architecture
+- Build thin vertical slices first: UI + API route + data model (+ LLM if relevant).
+- Clearly separate concerns:
+  - UI (React components)
+  - API boundaries (route handlers)
+  - Domain logic (pure functions / services)
+  - LLM integration (wrapper layer)
+- No business logic inside React components.
+- One clear responsibility per file; prefer small focused modules over large files.
+- Avoid hidden behavior, global mutable state, or unnecessary framework magic.
+
+Types & Validation
+- Define TypeScript types and Zod schemas before implementing logic.
+- Keep types explicit and narrow.
+- Never use the `any` type. Use `unknown` for truly unknown values and narrow with type guards or Zod parsing.
+- Validate all external inputs at API boundaries.
+- Treat LLM responses as untrusted input and validate structured outputs.
+
+AI Usage
+- Treat LLM calls as a boundary behind a small wrapper (e.g., lib/llm.ts).
+- Prefer structured, deterministic outputs (e.g., JSON) over free text.
+- Favor deterministic, inspectable logic first; add AI only where it materially improves the decision.
+
+Scope & Tradeoffs
+- Optimize for clarity and readability over abstraction or cleverness.
+- Make minimal, targeted changes; do not refactor unrelated code.
+- Use simple state (in-memory or lightweight persistence); no auth, background jobs, or heavy infrastructure unless explicitly required.
+- When taking shortcuts for time, leave a brief TODO explaining the production-grade alternative.
+
+Robustness
+- The primary demo path must not crash due to an unhandled exception.
+- Handle at least one meaningful failure mode intentionally.
+- Log key boundary events (e.g., API entry, LLM calls, important decisions) to support debugging and discussion.
